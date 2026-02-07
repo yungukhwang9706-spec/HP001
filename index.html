@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>청아한의원(가칭) - 여드름 집중 치료</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS 변수 및 기본 설정 --- */
+        :root {
+            --primary: #2E8B57;       /* 메인 짙은 녹색 */
+            --primary-dark: #1e5e3a;  /* 호버 시 더 짙은 녹색 */
+            --accent: #8FBC8F;        /* 부드러운 강조색 */
+            --text: #333333;          /* 기본 텍스트 */
+            --text-light: #666666;    /* 연한 텍스트 */
+            --bg-light: #f8fbf8;      /* 밝은 배경색 */
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08); /* 부드러운 그림자 */
+        }
+        
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            font-family: 'Noto Sans KR', sans-serif; 
+            color: var(--text); 
+            line-height: 1.7; 
+            overflow-x: hidden; /* 가로 스크롤 방지 */
+        }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        h1, h2, h3 { margin-top: 0; font-weight: 700; letter-spacing: -0.02em; }
+        p { margin-bottom: 1.5rem; color: var(--text-light); }
+
+        /* --- 애니메이션 키프레임 정의 --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 등장 애니메이션 적용 클래스 */
+        .animate-in { animation: fadeInUp 0.8s ease forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* --- 공통 컴포넌트 --- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section-padding { padding: 6rem 0; }
+        .section-title { 
+            text-align: center; 
+            font-size: 2.2rem; 
+            margin-bottom: 3rem; 
+            color: var(--text);
+            position: relative;
+        }
+        /* 타이틀 아래 작은 밑줄 장식 */
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 3px; 
+            background: var(--accent); margin: 20px auto 0;
+        }
+        .btn {
+            display: inline-block; padding: 0.8rem 1.5rem; 
+            background: var(--primary); color: var(--white); 
+            border-radius: 50px; font-weight: 500; 
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn:hover { 
+            background: var(--primary-dark); 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.4);
+        }
+
+        /* --- 1. 헤더 & 네비게이션 --- */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 1rem 5%; background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(10px); /* 배경 흐림 효과 */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            position: sticky; top: 0; z-index: 1000; 
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; }
+        nav ul { list-style: none; display: flex; gap: 2.5rem; margin: 0; padding: 0; }
+        
+        /* 네비게이션 링크 호버 효과 (밑줄 애니메이션) */
+        nav a { position: relative; font-weight: 500; }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        nav a:hover { color: var(--primary); }
+        nav a:hover::after { width: 100%; }
+        
+        .header-btn { margin-left: 2rem; }
+        @media (max-width: 768px) {
+            nav, .header-btn { display: none; } /* 모바일에서 메뉴 숨김 (약식) */
+        }
+
+        /* --- 2. 히어로 섹션 --- */
+        .hero { 
+            background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%); 
+            padding: 8rem 5% 6rem; text-align: center;
+        }
+        .hero h1 { 
+            font-size: 3rem; margin-bottom: 1.5rem; color: var(--primary); line-height: 1.3;
+        }
+        .hero p { font-size: 1.25rem; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* --- 3. 진료 과목 카드 (그리드) --- */
+        .services { background: var(--white); }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .card { 
+            padding: 3rem 2rem; background: var(--white); 
+            border-radius: 15px; text-align: center; 
+            border: 1px solid #eee;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 톡 튀어오르는 느낌 */
+        }
+        /* 카드 호버 시 액티브 효과 */
+        .card:hover { 
+            transform: translateY(-10px); 
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(46, 139, 87, 0.15);
+        }
+        .card-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+        .card h3 { color: var(--text); margin-bottom: 1rem; transition: color 0.3s; }
+        .card:hover h3 { color: var(--primary); }
+
+        /* --- 4. 원장님 소개 --- */
+        .about-section { background: var(--bg-light); }
+        .about-flex { display: flex; align-items: center; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+ 	.about-img { 
+            width: 350px; height: 350px; 
+            border-radius: 50%; /* 동그라미 만들기 */
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+            object-fit: cover; /* [중요] 사진 비율 유지하며 꽉 채우기 */
+        }
+        .about-text { max-width: 550px; }
+        .about-text h2 { font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .career-list { list-style: none; padding: 0; margin-top: 2rem; }
+        .career-list li { margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-weight: 500; color: var(--text); }
+        .career-list li::before {
+            content: '✔'; color: var(--primary); position: absolute; left: 0;
+        }
+
+        /* --- 5. 푸터 --- */
+        footer { background: #2c3e50; color: #bdc3c7; padding: 4rem 5% 2rem; text-align: center; font-size: 0.95rem; }
+        footer p { margin: 0.5rem 0; opacity: 0.8; color: inherit; }
+        footer strong { color: var(--white); }
+    </style>
+</head>
+<body>
+
+	<header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            
+            <a href="#" class="logo">🌿 청아한의원</a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#acne">여드름 클리닉</a></li>
+                    <li><a href="#general">통증/보약</a></li>
+                    <li><a href="#about">의료진 소개</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn header-btn">네이버 예약</a>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <h1 class="animate-in">피부 겉이 아닌,<br>몸 속부터 치료합니다.</h1>
+            <p class="animate-in delay-1">반복되는 여드름, 이제 근본적인 원인을 찾아 해결하세요.<br>
+            학업 스트레스로 지친 수험생부터 직장인 난치성 트러블까지.</p>
+            <div class="animate-in delay-2">
+                <a href="#consult" class="btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">1:1 상담 신청하기</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="acne" class="section-padding services">
+        <div class="container">
+            <h2 class="section-title animate-in">✨ 맞춤형 여드름 솔루션</h2>
+            <div class="grid-container animate-in delay-1">
+                <div class="card">
+                    <span class="card-icon">🌱</span>
+                    <h3>청소년 여드름</h3>
+                    <p>호르몬과 학업 스트레스로 인한 사춘기 트러블 집중 케어</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🏢</span>
+                    <h3>성인/난치성 여드름</h3>
+                    <p>잦은 재발을 막고 피부 장벽을 강화하는 면역 치료</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🩹</span>
+                    <h3>자국 & 흉터 재생</h3>
+                    <p>패인 흉터와 붉은 자국을 새 살로 채우는 침 치료</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="general" class="section-padding" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">💪 통증 & 수험생 클리닉</h2>
+            <div class="grid-container">
+                <div class="card" style="background: var(--white);">
+                    <span class="card-icon">⚡</span>
+                    <h3>통증 클리닉</h3>
+                    <p>거북목, 허리 디스크, 교통사고 후유증 약침 및 추나 요법</p>
+                </div>
+                <div class="card" style="background: var(--white);">
+                    <span class="card-icon">🧠</span>
+                    <h3>수험생 보약</h3>
+                    <p>집중력 강화, 체력 증진 개인별 맞춤 총명탕 처방</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding about-section">
+        <div class="container about-flex">
+            <img src="ljs001.jpg" alt="대표원장 사진" class="about-img">
+                </div>
+            <div class="about-text">
+                <h2>"환자분의 피부 자신감을 되찾아드립니다."</h2>
+                <p>안녕하세요, 대표원장 OOO입니다. 지난 3년간 수많은 통증 환자와 피부 고민을 마주하며 깨달은 것은, <strong>건강한 몸에서 건강한 피부가 나온다</strong>는 사실입니다.</p>
+                <p>단순한 압출을 넘어, 몸의 균형을 맞추는 근본 치료로 여러분의 맑은 미소를 되찾아 드리겠습니다.</p>
+                
+                <ul class="career-list">
+                    <li>現 청아한의원 대표원장</li>
+                    <li>前 OO한방병원 진료과장 (3년)</li>
+                    <li>대한한방안이비인후피부과학회 정회원</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>청아한의원</strong> | 대표원장: OOO | 사업자등록번호: 000-00-00000</p>
+            <p>주소: 경기도 안양시/과천시 OOO로 123 (학원가 중심)</p>
+            <p>Tel: 031-000-0000 | 진료시간: 평일 10:00 ~ 20:00 (야간진료)</p>
+            <p style="margin-top: 2rem; font-size: 0.85rem;">© 2026 Cheonga Korean Medicine Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
